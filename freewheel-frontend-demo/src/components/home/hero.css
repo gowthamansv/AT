@@ -1,74 +1,101 @@
-@import
-url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
 
-/* HERO SECTION BASE */
+/* =================================
+   FREEWHEEL FACTORY — CINEMATIC 3D HERO
+================================= */
 
 .hero {
   position: relative;
   width: 100%;
   min-height: 100vh;
+  min-height: 100svh;
   background: #050505;
   color: #f5f5f5;
   overflow: hidden;
   isolation: isolate;
 }
 
-/* BICYCLE BLUEPRINT */
+/* =================================
+   BACKGROUND BLUEPRINT VIDEO
+================================= */
 
-/* Starts below the fixed navbar so the drawing isn't hidden behind it */
-.hero-blueprint {
+.hero-media {
   position: absolute;
-  top: var(--navbar-height);
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: -1;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  background: #050505;
+   top: var(--navbar-height);
 }
 
-.hero-blueprint img {
+.hero-video {
+  display: block;
+  position: absolute;
   width: 100%;
-  max-width: 1500px;
   height: 100%;
   object-fit: contain;
-  /* Subtle lift: ~25% more light than before, with extra contrast so the
-     blueprint lines and frame read clearly while the black stays black */
-  opacity: 0.62;
-  filter: brightness(0.6) contrast(1.22);
+  object-position: center;
+  filter: brightness(1.9) contrast(1.18) saturate(0.95);
+  will-change: transform;
 }
 
-/* Thinner lines on small screens read dimmer — give them a touch more lift */
-@media (max-width: 640px) {
-  /* On narrow screens the wide drawing shrank to a thin strip behind the
-     title — scale it up so the bicycle itself fills the screen width */
-  .hero-blueprint img {
-    width: 165%;
-    max-width: none;
-    height: auto;
-    flex-shrink: 0;
-    opacity: 0.68;
-    filter: brightness(0.66) contrast(1.25);
-  }
-
+.hero-blueprint {
+   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.9) contrast(1.18) saturate(0.95);
 }
 
-/* Portrait tablets: same issue, milder enlargement */
-@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait) {
-  .hero-blueprint img {
-    width: 130%;
-    max-width: none;
-    height: auto;
-    flex-shrink: 0;
-  }
+/* =================================
+   CINEMATIC OVERLAY & BLUE LIGHTING
+================================= */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 72% 58% at 50% 48%,
+      rgba(5, 8, 14, 0.34) 0%,
+      rgba(5, 6, 10, 0.72) 65%,
+      rgba(4, 4, 6, 0.94) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 7, 0.78) 0%,
+      rgba(5, 6, 10, 0.28) 38%,
+      rgba(5, 6, 10, 0.35) 64%,
+      rgba(5, 5, 7, 0.92) 100%
+    );
 }
 
-/* Side labels print over the title on narrow / portrait screens */
-@media (max-width: 640px), (max-width: 1024px) and (orientation: portrait) {
-  .hero .hero-technical { display: none; }
-}
-/* HERO CONTENT */
+/* .hero-lighting {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      rgba(32, 118, 255, 0.16) 0%,
+      rgba(16, 78, 185, 0.08) 34%,
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 60% 35% at 50% 100%,
+      rgba(0, 140, 255, 0.09) 0%,
+      transparent 70%
+    );
+  mix-blend-mode: screen;
+} */
+
+/* =================================
+   3D PERSPECTIVE HERO CONTENT
+================================= */
 
 .hero-content {
   position: absolute;
@@ -76,79 +103,101 @@ url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
   right: 0;
   bottom: 0;
   left: 0;
+  z-index: 2;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  z-index: 2;
-  padding: 20px;
+  padding: 24px 6% 72px;
+  opacity: 0;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
 }
 
-/* Hero.jsx nests .hero-content inside itself — only the outer one is offset below the navbar */
-.hero-content .hero-content {
-  top: 0;
-}
+/* MAIN BRAND LOCKUP */
 
-/* BRAND SUBTITLE */
-
-.hero-eyebrow {
-  display: inline-block;
+.hero-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-family: "Michroma", sans-serif;
-  font-size: clamp(9px, 1vw, 12px);
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #e10600; /* racing red */
-  background: transparent;
-  padding: 0;
-  margin-top: 24px;
-  margin-bottom: 0;
-  transform: none;
+  transform-style: preserve-3d;
 }
 
-
-/* MAIN BRAND TITLE */
-
-.hero-content h1 {
+.hero-word {
+  display: block;
   font-family: "Michroma", sans-serif;
-  font-size: clamp(30px, 9vw, 130px); /* scales down so "FREEWHEEL" fits on phones */
+  font-size: clamp(32px, 8.8vw, 128px);
   font-weight: 400;
   font-style: italic;
   letter-spacing: 5px;
-  line-height: 0.95;
-  margin: 0;
-  display: inline-block;
+  line-height: 0.98;
+  white-space: nowrap;
 
-  /* brighter silver: less fall-off toward the bottom of the letters */
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    #f2f2f2 50%,
-    #bdbdbd 100%
+    #eef2f7 46%,
+    #9aa4b2 100%
   );
-
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  /* dark separation keeps the title crisp over the brighter drawing, plus a faint glow */
-  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(255, 255, 255, 0.1));
-
-  transform: none;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
 }
 
+.hero-word--secondary {
+  background: linear-gradient(
+    180deg,
+    #f5f7fa 0%,
+    #cfd6e0 55%,
+    #7f8998 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-/* TAGLINE */
+/* EYEBROW SUBTITLE */
 
-.hero-tagline {
-  margin-top: 28px;
-  font-size: 11px;
-  letter-spacing: 6px;
-  color: #c8ff00;
+.hero-eyebrow {
+  display: inline-block;
+  margin-top: 24px;
+  max-width: 92vw;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(9px, 1.05vw, 12.5px);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  line-height: 1.7;
   text-transform: uppercase;
+  color: #e10600;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+  will-change: transform, opacity;
 }
-/* TECHNICAL LABELS */
+
+.hero-word-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.02em 0;
+}
+
+.hero-word {
+  display: block;
+  will-change: transform, opacity, filter;
+}
+
+.hero-eyebrow {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* =================================
+   TECHNICAL HUD LABELS
+================================= */
 
 .hero-technical {
   position: absolute;
@@ -157,75 +206,176 @@ url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
   display: flex;
   flex-direction: column;
   gap: 10px;
+  font-family: "Michroma", sans-serif;
   font-size: 9px;
   letter-spacing: 2px;
   color: #777;
   z-index: 3;
 }
 
-/* LEFT SIDE */
-
 .hero-technical-left {
   left: 5%;
 }
-
-/* RIGHT SIDE */
 
 .hero-technical-right {
   right: 5%;
   text-align: right;
 }
 
-/* LABEL DETAILS */
 
 .hero-technical span {
   opacity: 0.75;
   transition: opacity 0.3s ease;
 }
 
-.hero-technical span:hover {
+/* .hero-technical span:hover {
   opacity: 1;
   color: #c8ff00;
+} */
+
+.hero-technical span:hover {
+  opacity: 1;
+  color: #e10600;
 }
-/* HERO BOTTOM DETAILS */
+
+/* =================================
+   HERO BOTTOM & SCROLL INDICATOR
+================================= */
 
 .hero-bottom {
   position: absolute;
-  bottom: 35px;
+  bottom: 34px;
   left: 5%;
   right: 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-family: "Michroma", sans-serif;
   font-size: 9px;
   letter-spacing: 2px;
-  color: #777;
+  color: rgba(210, 220, 235, 0.55);
   z-index: 3;
+  pointer-events: none;
 }
-
-/* SCROLL INDICATOR */
 
 .hero-scroll {
   position: absolute;
-  bottom: 35px;
+  bottom: 32px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  font-family: "Michroma", sans-serif;
   font-size: 8px;
   letter-spacing: 3px;
-  color: #888;
+  color: rgba(230, 236, 245, 0.68);
   z-index: 3;
+  pointer-events: none;
 }
 
 .hero-scroll-line {
   width: 1px;
-  height: 45px;
+  height: 44px;
   background: linear-gradient(
     to bottom,
-    #c8ff00,
+    #3b82f6,
+    rgba(225, 6, 0, 0.7) 55%,
     transparent
   );
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-content,
+  .hero-eyebrow,
+  .hero-technical,
+  .hero-bottom,
+  .hero-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* =================================
+   TABLET & MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 1024px) {
+  .hero-technical {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .hero-word {
+    font-size: clamp(32px, 9.2vw, 92px);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-technical {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-content {
+    padding: 20px 5% 88px;
+  }
+
+  .hero-word {
+    font-size: clamp(28px, 10.5vw, 56px);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-eyebrow {
+    margin-top: 20px;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    line-height: 1.8;
+  }
+
+  .hero-bottom {
+    bottom: 92px;
+    justify-content: center;
+    gap: 18px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-bottom span:last-child {
+    display: none;
+  }
+
+  .hero-scroll {
+    bottom: 24px;
+  }
+
+  .hero-scroll-line {
+    height: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-word {
+    font-size: 25px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-eyebrow {
+    font-size: 8.5px;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video,
+  .hero-word,
+  .hero-eyebrow {
+    will-change: auto;
+  }
 }
