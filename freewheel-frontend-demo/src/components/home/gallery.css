@@ -1,0 +1,126 @@
+/* =================================
+   FREEWHEEL FACTORY
+   ASYMMETRIC VISUAL GALLERY
+================================= */
+
+.gallery-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 110px 6%;
+  background: #050505;
+  color: #F5F5F5;
+}
+
+/* HEADING */
+
+.gallery-heading {
+  margin-bottom: 55px;
+}
+
+.gallery-heading span {
+  font-family: "Michroma", sans-serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #E10600;
+}
+
+.gallery-heading h2 {
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(30px, 5vw, 60px);
+  font-weight: 400;
+  margin-top: 20px;
+}
+
+/* MOSAIC GRID */
+
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(2, minmax(200px, 270px));
+  gap: 10px;
+  width: 100%;
+}
+
+/* COMMON TILE STYLE */
+
+.mosaic-item {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #292929,
+    #111111 65%,
+    #080808
+  );
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: border-color 0.4s ease;
+}
+
+.mosaic-item:hover {
+  border-color: #E10600;
+}
+
+.mosaic-item span {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-family: "Michroma", sans-serif;
+  font-size: 10px;
+  color: #777;
+}
+
+/* INDIVIDUAL TILE RATIOS */
+
+.mosaic-large {
+  grid-column: 1 / 8;
+  grid-row: 1 / 3;
+}
+
+.mosaic-top {
+  grid-column: 8 / 13;
+  grid-row: 1 / 2;
+}
+
+.mosaic-bottom-one {
+  grid-column: 8 / 10;
+  grid-row: 2 / 3;
+}
+
+.mosaic-bottom-two {
+  grid-column: 10 / 13;
+  grid-row: 2 / 3;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .gallery-section {
+    padding: 85px 6%;
+  }
+
+  .gallery-mosaic {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 280px 180px 220px;
+    gap: 8px;
+  }
+
+  .mosaic-large {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+  }
+
+  .mosaic-top {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+
+  .mosaic-bottom-one {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+  }
+
+  .mosaic-bottom-two {
+    grid-column: 1 / 3;
+    grid-row: 3 / 4;
+  }
+}

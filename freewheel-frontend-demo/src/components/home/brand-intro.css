@@ -1,0 +1,178 @@
+/* =================================
+   FREEWHEEL FACTORY
+   BRAND INTRODUCTION SECTION
+================================= */
+
+.brand-intro {
+  position: relative;
+  width: 100%;
+  min-height: 75vh;
+  padding: 110px 8%;
+  background: #050505;
+  color: #F5F5F5;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+/* =================================
+   SECTION IDENTIFIER
+================================= */
+
+.brand-intro-label {
+  font-family: "Michroma", sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  color: #888888;
+  margin-bottom: 65px;
+}
+
+.brand-intro-label::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 1px;
+  background: #E10600;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.brand-intro-content {
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* =================================
+   BRAND HEADLINE
+================================= */
+
+.brand-intro-content h2 {
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(28px, 3.2vw, 46px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
+  margin: 0;
+  color: #F5F5F5;
+}
+
+/* =================================
+   COMPANY INTRODUCTION
+================================= */
+
+.brand-intro-content p {
+  max-width: 850px;
+  margin-top: 30px;
+  margin-left: 0;
+  padding-top: 25px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2.1;
+  letter-spacing: 0.3px;
+
+  text-align: justify;
+  text-justify: inter-word;
+
+  color: #A5A5A5;
+}
+
+/* =================================
+   BRAND FOOTER STATEMENT
+================================= */
+
+.brand-intro-footer {
+  margin-top: 65px;
+
+  font-family: "Michroma", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 5px;
+
+  color: #E10600;
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 1024px) {
+  .brand-intro {
+    padding: 100px 7%;
+  }
+
+  .brand-intro-content h2 {
+    font-size: clamp(25px, 4vw, 38px);
+  }
+
+  .brand-intro-content p {
+    max-width: 750px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+  .brand-intro {
+    min-height: auto;
+    padding: 90px 7%;
+  }
+
+  .brand-intro-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-bottom: 45px;
+  }
+
+  .brand-intro-content h2 {
+    font-size: clamp(24px, 6vw, 38px);
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  .brand-intro-content p {
+    max-width: 100%;
+    margin-top: 25px;
+    padding-top: 22px;
+
+    font-size: 13px;
+    line-height: 1.9;
+    text-align: left;
+  }
+
+  .brand-intro-footer {
+    margin-top: 45px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 2;
+  }
+}
+
+/* =================================
+   SMALL MOBILE DEVICES
+================================= */
+
+@media (max-width: 380px) {
+  .brand-intro-content h2 {
+    font-size: 22px;
+  }
+
+  .brand-intro-footer {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+}

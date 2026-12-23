@@ -1,0 +1,231 @@
+@import
+url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
+
+/* HERO SECTION BASE */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #050505;
+  color: #f5f5f5;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* BICYCLE BLUEPRINT */
+
+/* Starts below the fixed navbar so the drawing isn't hidden behind it */
+.hero-blueprint {
+  position: absolute;
+  top: var(--navbar-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: -1;
+}
+
+.hero-blueprint img {
+  width: 100%;
+  max-width: 1500px;
+  height: 100%;
+  object-fit: contain;
+  /* Subtle lift: ~25% more light than before, with extra contrast so the
+     blueprint lines and frame read clearly while the black stays black */
+  opacity: 0.62;
+  filter: brightness(0.6) contrast(1.22);
+}
+
+/* Thinner lines on small screens read dimmer — give them a touch more lift */
+@media (max-width: 640px) {
+  /* On narrow screens the wide drawing shrank to a thin strip behind the
+     title — scale it up so the bicycle itself fills the screen width */
+  .hero-blueprint img {
+    width: 165%;
+    max-width: none;
+    height: auto;
+    flex-shrink: 0;
+    opacity: 0.68;
+    filter: brightness(0.66) contrast(1.25);
+  }
+
+}
+
+/* Portrait tablets: same issue, milder enlargement */
+@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait) {
+  .hero-blueprint img {
+    width: 130%;
+    max-width: none;
+    height: auto;
+    flex-shrink: 0;
+  }
+}
+
+/* Side labels print over the title on narrow / portrait screens */
+@media (max-width: 640px), (max-width: 1024px) and (orientation: portrait) {
+  .hero .hero-technical { display: none; }
+}
+/* HERO CONTENT */
+
+.hero-content {
+  position: absolute;
+  top: var(--navbar-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 2;
+  padding: 20px;
+}
+
+/* Hero.jsx nests .hero-content inside itself — only the outer one is offset below the navbar */
+.hero-content .hero-content {
+  top: 0;
+}
+
+/* BRAND SUBTITLE */
+
+.hero-eyebrow {
+  display: inline-block;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(9px, 1vw, 12px);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #e10600; /* racing red */
+  background: transparent;
+  padding: 0;
+  margin-top: 24px;
+  margin-bottom: 0;
+  transform: none;
+}
+
+
+/* MAIN BRAND TITLE */
+
+.hero-content h1 {
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(30px, 9vw, 130px); /* scales down so "FREEWHEEL" fits on phones */
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 5px;
+  line-height: 0.95;
+  margin: 0;
+  display: inline-block;
+
+  /* brighter silver: less fall-off toward the bottom of the letters */
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f2f2f2 50%,
+    #bdbdbd 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* dark separation keeps the title crisp over the brighter drawing, plus a faint glow */
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(255, 255, 255, 0.1));
+
+  transform: none;
+}
+
+
+/* TAGLINE */
+
+.hero-tagline {
+  margin-top: 28px;
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: #c8ff00;
+  text-transform: uppercase;
+}
+/* TECHNICAL LABELS */
+
+.hero-technical {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #777;
+  z-index: 3;
+}
+
+/* LEFT SIDE */
+
+.hero-technical-left {
+  left: 5%;
+}
+
+/* RIGHT SIDE */
+
+.hero-technical-right {
+  right: 5%;
+  text-align: right;
+}
+
+/* LABEL DETAILS */
+
+.hero-technical span {
+  opacity: 0.75;
+  transition: opacity 0.3s ease;
+}
+
+.hero-technical span:hover {
+  opacity: 1;
+  color: #c8ff00;
+}
+/* HERO BOTTOM DETAILS */
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #777;
+  z-index: 3;
+}
+
+/* SCROLL INDICATOR */
+
+.hero-scroll {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #888;
+  z-index: 3;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 45px;
+  background: linear-gradient(
+    to bottom,
+    #c8ff00,
+    transparent
+  );
+}

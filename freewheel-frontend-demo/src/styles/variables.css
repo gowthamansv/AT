@@ -1,0 +1,27 @@
+:root {
+  /* Brand Colors */
+  --color-bg: #0b0b0b;
+  --color-surface: #151515;
+  --color-text: #f5f5f5;
+  --color-muted: #9b9b9b;
+  --color-accent: #c8ff00;
+  --color-border: #2b2b2b;
+
+  /* Typography */
+  --font-heading: "Arial", sans-serif;
+  --font-body: "Arial", sans-serif;
+
+  /* Layout */
+  --container-width: 1440px;
+  --navbar-height: 80px;
+
+  /* Spacing */
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 64px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.4s ease;
+}

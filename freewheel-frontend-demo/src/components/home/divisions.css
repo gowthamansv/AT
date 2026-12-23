@@ -1,0 +1,180 @@
+/* =================================
+   FREEWHEEL FACTORY
+   OUR DIVISIONS
+================================= */
+
+.divisions-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 110px 6%;
+  background: #050505;
+  color: #F5F5F5;
+  overflow: hidden;
+}
+
+/* SECTION HEADING */
+
+.divisions-heading {
+  margin-bottom: 55px;
+}
+
+.divisions-heading span {
+  font-family: "Michroma", sans-serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #E10600;
+}
+
+.divisions-heading h2 {
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(35px, 5vw, 65px);
+  font-weight: 400;
+  margin: 20px 0 12px;
+}
+
+.divisions-heading p {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #888;
+  letter-spacing: 0.4px;
+}
+
+/* FOUR PANEL LAYOUT */
+
+.divisions-panels {
+  display: flex;
+  width: 100%;
+  height: 560px;
+  gap: 3px;
+}
+
+/* INDIVIDUAL PANEL */
+
+.division-panel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 25px 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  overflow: hidden;
+  text-decoration: none;
+  color: #FFFFFF;
+
+  background: linear-gradient(
+    145deg,
+    #292929,
+    #111111 65%,
+    #080808
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition:
+    flex 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+/* PANEL NUMBERS */
+
+.division-number {
+  font-family: "Michroma", sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #999;
+}
+
+/* PANEL CONTENT */
+
+.division-content {
+  position: relative;
+  z-index: 2;
+}
+
+.division-subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #999;
+}
+
+.division-content h3 {
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(17px, 1.7vw, 25px);
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 15px 0;
+}
+
+.division-content p {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #AAA;
+  max-width: 260px;
+}
+
+.division-explore {
+  display: inline-block;
+  margin-top: 25px;
+  font-family: "Michroma", sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #E10600;
+}
+
+/* HOVER INTERACTION */
+
+@media (hover: hover) and (min-width: 769px) {
+  .divisions-panels:hover .division-panel {
+    flex: 0.85;
+  }
+
+  .divisions-panels .division-panel:hover {
+    flex: 1.8;
+    border-color: #E10600;
+    background: linear-gradient(
+      145deg,
+      #351010,
+      #171010 65%,
+      #080808
+    );
+  }
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+  .divisions-section {
+    padding: 85px 6%;
+  }
+
+  .divisions-heading {
+    margin-bottom: 35px;
+  }
+
+  .divisions-panels {
+    flex-direction: column;
+    height: auto;
+    gap: 8px;
+  }
+
+  .division-panel {
+    min-height: 230px;
+    padding: 22px;
+    flex: none;
+  }
+
+  .division-content h3 {
+    font-size: 22px;
+  }
+
+  .division-content p {
+    max-width: 100%;
+  }
+}

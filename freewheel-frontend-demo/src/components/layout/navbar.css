@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
+
+/* =================================
+   FREEWHEEL FACTORY
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  width: 100%;
+  height: var(--navbar-height);
+  padding: 0 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: rgba(5, 5, 5, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* LOGO */
+
+.navbar-logo {
+  font-family: "Michroma", sans-serif;
+  font-size: 18px;
+  font-weight: 400; /* Michroma ships in a single weight */
+  font-style: italic;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+
+@media (max-width: 480px) {
+  .navbar-logo { font-size: 13px; letter-spacing: 1px; }
+}
+
+/* NAVIGATION LINKS */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.navbar-links a {
+  font-size: 13px;
+  color: var(--color-muted);
+  transition: color var(--transition-fast);
+}
+
+.navbar-links a:hover {
+  color: var(--color-accent);
+}
+
+/* ACTION BUTTONS */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navbar-actions button {
+  background: transparent;
+  border: none;
+  color: var(--color-text);
+  font-size: 13px;
+  transition: color var(--transition-fast);
+}
+
+.navbar-actions button:hover {
+  color: var(--color-accent);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .navbar-links {
+    gap: 15px;
+  }
+}
+/* ACTIVE LINK */
+
+.navbar-links a.active {
+  color: var(--color-text);
+}
+
+/* =================================
+   MOBILE MENU (≤ 960px)
+================================= */
+
+.navbar-mobile-bar,
+.navbar-mobile-menu { display: none; }
+
+@media (max-width: 960px) {
+  .navbar-links,
+  .navbar-actions { display: none; }
+
+  .navbar-mobile-bar { display: flex; align-items: center; gap: 14px; }
+
+  .navbar-mobile-cart,
+  .navbar-toggle {
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    font-size: 13px;
+  }
+
+  .navbar-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-right: -8px;
+  }
+
+  .navbar-mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--navbar-height));
+    height: calc(100dvh - var(--navbar-height));
+    padding: 28px 5% 32px;
+    background: #050505;
+    border-top: 1px solid var(--color-border);
+    overflow-y: auto;
+  }
+  .navbar-mobile-menu[hidden] { display: none; }
+
+  .navbar-mobile-links { display: flex; flex-direction: column; }
+
+  .navbar-mobile-links a {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-family: "Michroma", sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    animation: navbar-item-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 0.05s);
+  }
+  .navbar-mobile-links a span { font-size: 10px; letter-spacing: 2px; color: #e10600; }
+  .navbar-mobile-links a.active { color: var(--color-text); }
+
+  .navbar-mobile-actions { display: flex; gap: 24px; margin-top: auto; padding-top: 28px; }
+  .navbar-mobile-actions button { background: none; border: none; color: var(--color-muted); font-size: 13px; }
+
+  body.nav-menu-open { overflow: hidden; }
+}
+
+@keyframes navbar-item-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-mobile-links a { animation: none; }
+}
