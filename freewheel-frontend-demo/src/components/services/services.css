@@ -128,6 +128,7 @@
   grid-template-columns: 1fr 1fr;
   min-height: 100vh;
   padding-top: var(--navbar-height);
+  overflow-x: clip;
   background:
     radial-gradient(ellipse at 0% 100%, rgba(225, 6, 0, 0.08), transparent 50%),
     var(--svc-bg);
@@ -137,6 +138,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
   padding: 80px 60px 80px var(--svc-pad-x);
 }
 
@@ -166,6 +168,7 @@
 
 .svc-hero-media {
   position: relative;
+  min-width: 0;
   min-height: 520px;
 }
 
@@ -190,6 +193,7 @@
 
 .svc-catalogue-media {
   position: relative;
+  min-width: 0;
   min-height: 520px;
 }
 
@@ -231,14 +235,16 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
   padding: 80px var(--svc-pad-x) 80px 70px;
 }
 
 .svc-catalogue-copy h2 {
   font-family: "Michroma", sans-serif;
-  font-size: clamp(30px, 3.8vw, 56px);
+  font-size: clamp(24px, 3.8vw, 56px);
   font-weight: 400;
   line-height: 1.08;
+  overflow-wrap: break-word;
   margin: 22px 0 26px;
 }
 
@@ -428,7 +434,7 @@
   padding: 90px var(--svc-pad-x) 70px;
 }
 
-.svc-category-content { max-width: 760px; }
+.svc-category-content { max-width: 760px; min-width: 0; }
 
 .svc-category-meta {
   display: flex;

@@ -21,20 +21,20 @@ function Footer() {
         <div className="footer-column">
           <h3>EXPLORE</h3>
           <Link to="/">Home</Link>
-          <Link to="/about">About Us</Link>
-          <Link to="/shop">Shop</Link>
           <Link to="/services">Services</Link>
+          <Link to="/appointment">Book a Service</Link>
         </div>
 
         <div className="footer-column">
           <h3>OUR DIVISIONS</h3>
-          <Link to="/customization">Customization</Link>
-          <Link to="/manufacturing">Manufacturing</Link>
+          <Link to="/services">Bicycle Service</Link>
+          <span>Shop (Coming Soon)</span>
+          <span>Customization (Coming Soon)</span>
+          <span>Manufacturing (Coming Soon)</span>
         </div>
 
         <div className="footer-column">
           <h3>CONNECT</h3>
-          <Link to="/contact">Contact Us</Link>
           <span>Instagram</span>
           <span>WhatsApp</span>
         </div>

@@ -20,7 +20,7 @@
    the category passed as ?service=<slug> (e.g. /contact?service=brake-system-servicing)
    so a future booking/contact page can pre-select it.
    Change BOOKING_URL when a booking flow is available. */
-export const BOOKING_URL = "/contact";
+export const BOOKING_URL = "/appointment";
 export const CONTACT_URL = "/contact";
 
 export const bookingLink = (slug) =>

@@ -8,7 +8,7 @@ const divisions = [
     subtitle: "COMPONENTS & EQUIPMENT",
     description:
       "Explore bicycle components, accessories and cycling essentials through our online store.",
-    link: "/shop",
+    link: null, // Deferred for Phase 1 launch (D08)
   },
   {
     number: "02",
@@ -24,7 +24,7 @@ const divisions = [
     subtitle: "BUILT AROUND YOUR RIDE",
     description:
       "Performance fine-tuning, component upgrades and personalized bicycle setups.",
-    link: "/customization",
+    link: null, // Deferred for Phase 1 launch (D08)
   },
   {
     number: "04",
@@ -32,7 +32,7 @@ const divisions = [
     subtitle: "ENGINEERED WITH PRECISION",
     description:
       "Bicycle component development, carbon-fibre fabrication and precision manufacturing.",
-    link: "/manufacturing",
+    link: null, // Deferred for Phase 1 launch (D08)
   },
 ];
 
@@ -50,31 +50,47 @@ function Divisions() {
       </div>
 
       <div className="divisions-panels">
-        {divisions.map((division) => (
-          <Link
-            to={division.link}
-            className="division-panel"
-            key={division.number}
-          >
-            <span className="division-number">
-              {division.number}
-            </span>
-
-            <div className="division-content">
-              <span className="division-subtitle">
-                {division.subtitle}
+        {divisions.map((division) => {
+          const content = (
+            <>
+              <span className="division-number">
+                {division.number}
               </span>
 
-              <h3>{division.title}</h3>
+              <div className="division-content">
+                <span className="division-subtitle">
+                  {division.subtitle}
+                </span>
 
-              <p>{division.description}</p>
+                <h3>{division.title}</h3>
 
-              <span className="division-explore">
-                EXPLORE DIVISION ↗
-              </span>
+                <p>{division.description}</p>
+
+                <span className="division-explore">
+                  {division.link ? "EXPLORE DIVISION ↗" : "COMING SOON"}
+                </span>
+              </div>
+            </>
+          );
+
+          return division.link ? (
+            <Link
+              to={division.link}
+              className="division-panel"
+              key={division.number}
+            >
+              {content}
+            </Link>
+          ) : (
+            <div
+              className="division-panel"
+              key={division.number}
+              aria-disabled="true"
+            >
+              {content}
             </div>
-          </Link>
-        ))}
+          );
+        })}
       </div>
 
     </section>

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { hero, CONTACT_URL } from "../../data/services";
+import { hero, BOOKING_URL } from "../../data/services";
 import ServiceImage from "./ServiceImage";
 
 /* Text LEFT | Image RIGHT */
@@ -16,8 +16,8 @@ function ServicesHero({ onExplore }) {
           <button className="svc-btn svc-btn--primary" onClick={onExplore}>
             EXPLORE OUR SERVICES
           </button>
-          <Link to={CONTACT_URL} className="svc-btn svc-btn--ghost">
-            CONTACT OUR TEAM
+          <Link to={BOOKING_URL} className="svc-btn svc-btn--ghost">
+            BOOK A SERVICE
           </Link>
         </div>
       </div>

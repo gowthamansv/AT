@@ -1,22 +1,30 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useCart } from "../../context/CartContext";
+import { useClientAuthStore } from "../../store/clientAuthStore";
 import "./navbar.css";
 
 /* Main navigation — one list drives the desktop bar and the mobile menu */
 const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
-  { to: "/shop", label: "Shop" },
+  // { to: "/shop", label: "Shop" },
   { to: "/services", label: "Services" },
-  { to: "/customization", label: "Customization" },
-  { to: "/manufacturing", label: "Manufacturing" },
+  // { to: "/customization", label: "Customization" },
+  // { to: "/manufacturing", label: "Manufacturing" },
 ];
 
 function Navbar() {
   const { count, openCart } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const isAuthenticated = useClientAuthStore((s) => s.isAuthenticated);
+
+  const handleAccountClick = () => {
+    setMenuOpen(false);
+    navigate(isAuthenticated() ? "/client/dashboard" : "/client/login");
+  };
 
   // Close the mobile menu on navigation and on Escape
   useEffect(() => setMenuOpen(false), [pathname]);
@@ -43,13 +51,13 @@ function Navbar() {
         ))}
       </div>
 
-      <div className="navbar-actions">
+      {/* <div className="navbar-actions">
         <button>Search</button>
-        <button>Account</button>
+        <button onClick={handleAccountClick}>Account</button>
         <button onClick={openCart}>Cart ({count})</button>
       </div>
 
-      {/* Mobile */}
+     
       <div className="navbar-mobile-bar">
         <button className="navbar-mobile-cart" onClick={openCart}>Cart ({count})</button>
         <button
@@ -61,9 +69,9 @@ function Navbar() {
         >
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-      </div>
+      </div> */}
 
-      <div id="navbar-mobile-menu" className="navbar-mobile-menu" hidden={!menuOpen}>
+      {/*<div id="navbar-mobile-menu" className="navbar-mobile-menu" hidden={!menuOpen}>
         <div className="navbar-mobile-links">
           {NAV_LINKS.map((l, i) => (
             <NavLink key={l.to} to={l.to} end={l.end} style={{ "--i": i }}>
@@ -72,11 +80,11 @@ function Navbar() {
             </NavLink>
           ))}
         </div>
-        <div className="navbar-mobile-actions">
+         <div className="navbar-mobile-actions">
           <button>Search</button>
-          <button>Account</button>
-        </div>
-      </div>
+          <button onClick={handleAccountClick}>Account</button>
+        </div> 
+      </div> */}
     </nav>
   );
 }
