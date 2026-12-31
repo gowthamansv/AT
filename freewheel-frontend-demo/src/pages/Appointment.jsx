@@ -110,6 +110,7 @@ function Appointment() {
   const [errorMessage, setErrorMessage] = useState("");
   const [receipt, setReceipt] = useState(null);
   const [whatsAppUrl, setWhatsAppUrl] = useState(null);
+  const [whatsAppConsent, setWhatsAppConsent] = useState(false);
   const [copied, setCopied] = useState(false);
 
   // In-memory idempotency snapshot (never stored in localStorage/sessionStorage/URLs)
@@ -148,11 +149,34 @@ function Appointment() {
     }
   };
 
-  const executeSubmit = async (payload, idempotencyKey) => {
+  const executeSubmit = async (payload, idempotencyKey, consentSnapshot = false) => {
     if (inFlightRef.current) return;
     inFlightRef.current = true;
     setSubmitState("submitting");
     setErrorMessage("");
+
+    // Synchronously reserve a detached new tab during the user click gesture
+    // so browsers do not popup-block the WhatsApp handoff after the async API resolves.
+    let reservedTab = null;
+    try {
+      reservedTab = window.open("about:blank", "_blank");
+      if (reservedTab) {
+        reservedTab.opener = null;
+      }
+    } catch {
+      reservedTab = null;
+    }
+
+    const closeReservedTab = () => {
+      if (reservedTab && !reservedTab.closed) {
+        try {
+          reservedTab.close();
+        } catch {
+          // Ignore browser close restrictions
+        }
+      }
+      reservedTab = null;
+    };
 
     try {
       const result = await appointmentService.createServiceBooking(payload, idempotencyKey);
@@ -160,8 +184,17 @@ function Appointment() {
       const waUrl = buildWorkshopWhatsAppUrl({
         bookingReference: result.bookingReference,
         serviceName: serviceEntry?.name || "Bicycle Service",
+        servicePackageCode: payload.servicePackageCode,
         preferredDate: payload.preferredDate,
         preferredTime: payload.preferredTime,
+        bicycleType: payload.bicycleType,
+        consentToShareDetails: consentSnapshot,
+        name: payload.name,
+        phoneNumber: payload.phoneNumber,
+        email: payload.email,
+        address: payload.address,
+        bicycleModel: payload.bicycleModel,
+        issueNotes: payload.issueNotes,
       });
       setReceipt(result);
       setWhatsAppUrl(waUrl);
@@ -169,17 +202,29 @@ function Appointment() {
       attemptRef.current = null;
       window.scrollTo({ top: 0, behavior: "smooth" });
 
-      // D07 (Launch 06): attempt customer-initiated WhatsApp handoff ONCE after verified receipt.
+      // Attempt customer-initiated WhatsApp handoff ONCE after verified receipt.
       // Booking remains Pending regardless of popup blocker or whether the customer sends the message.
       if (waUrl && handoffAttemptedRef.current !== result.bookingReference) {
         handoffAttemptedRef.current = result.bookingReference;
-        try {
-          window.open(waUrl, "_blank", "noopener,noreferrer");
-        } catch {
-          // Blocked popup or unavailable handler: explicit fallback button remains visible on receipt.
+        if (reservedTab && !reservedTab.closed) {
+          try {
+            reservedTab.location.replace(waUrl);
+            reservedTab = null;
+          } catch {
+            closeReservedTab();
+          }
+        } else {
+          try {
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+          } catch {
+            // Blocked popup or unavailable handler: explicit fallback button remains visible on receipt.
+          }
         }
+      } else {
+        closeReservedTab();
       }
     } catch (err) {
+      closeReservedTab();
       const status = err?.status ?? 0;
       if (status === 400) {
         // Definitive validation rejection before commit: safe to fix & submit with a new key next time
@@ -238,9 +283,9 @@ function Appointment() {
     e.preventDefault();
     if (!apiReady || submitState === "submitting" || submitState === "success") return;
 
-    // If outcome is uncertain, retry with the exact frozen key + payload snapshot
+    // If outcome is uncertain, retry with the exact frozen key + payload + consent snapshot
     if (submitState === "uncertain" && attemptRef.current) {
-      await executeSubmit(attemptRef.current.payload, attemptRef.current.key);
+      await executeSubmit(attemptRef.current.payload, attemptRef.current.key, attemptRef.current.consent);
       return;
     }
 
@@ -267,8 +312,9 @@ function Appointment() {
 
     const payload = buildServiceBookingPayload(form);
     const key = generateIdempotencyKey();
-    attemptRef.current = { key, payload };
-    await executeSubmit(payload, key);
+    const consentSnapshot = whatsAppConsent;
+    attemptRef.current = { key, payload, consent: consentSnapshot };
+    await executeSubmit(payload, key, consentSnapshot);
   };
 
   const handleBookAnother = () => {
@@ -277,6 +323,7 @@ function Appointment() {
     handoffAttemptedRef.current = null;
     setReceipt(null);
     setWhatsAppUrl(null);
+    setWhatsAppConsent(false);
     setFieldErrors({});
     setErrorMessage("");
     setCopied(false);
@@ -621,6 +668,36 @@ function Appointment() {
                   />
                   {fieldErrors.notes && <span className="fw-portal-error-text" role="alert">{fieldErrors.notes}</span>}
                 </div>
+
+                <label
+                  htmlFor="appt-wa-consent"
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "10px",
+                    margin: "0 0 14px",
+                    padding: "12px",
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    borderRadius: "6px",
+                    background: "rgba(255,255,255,0.03)",
+                    cursor: isLocked ? "not-allowed" : "pointer",
+                    fontSize: "12px",
+                    color: "#d4d4d8",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  <input
+                    id="appt-wa-consent"
+                    type="checkbox"
+                    checked={whatsAppConsent}
+                    disabled={isLocked}
+                    onChange={(e) => setWhatsAppConsent(e.target.checked)}
+                    style={{ marginTop: "2px", accentColor: "#E10600", flexShrink: 0 }}
+                  />
+                  <span>
+                    I agree to include my submitted contact details, bicycle details and service remarks in the WhatsApp message sent to FreeWheel Factory. I understand that these details will be transferred to WhatsApp when the chat opens. (Optional)
+                  </span>
+                </label>
 
                 <p style={{ fontSize: "12px", color: "#9b9b9b", lineHeight: 1.55, margin: "0 0 16px" }}>
                   By submitting this request, you agree that FreeWheel Factory workshop staff may contact you about your booking request. Preferred date and time are subject to workshop confirmation and do not reserve a slot.

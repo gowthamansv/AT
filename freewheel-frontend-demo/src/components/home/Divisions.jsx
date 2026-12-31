@@ -2,16 +2,16 @@ import { Link } from "react-router-dom";
 import "./divisions.css";
 
 const divisions = [
+  // {
+  //   number: "01",
+  //   title: "SHOP",
+  //   subtitle: "COMPONENTS & EQUIPMENT",
+  //   description:
+  //     "Explore bicycle components, accessories and cycling essentials through our online store.",
+  //   link: null, // Deferred for Phase 1 launch (D08)
+  // },
   {
     number: "01",
-    title: "SHOP",
-    subtitle: "COMPONENTS & EQUIPMENT",
-    description:
-      "Explore bicycle components, accessories and cycling essentials through our online store.",
-    link: null, // Deferred for Phase 1 launch (D08)
-  },
-  {
-    number: "02",
     title: "SERVICE",
     subtitle: "PROFESSIONAL BICYCLE CARE",
     description:
@@ -19,21 +19,21 @@ const divisions = [
     link: "/services",
   },
   {
-    number: "03",
+    number: "02",
     title: "CUSTOMIZATION",
     subtitle: "BUILT AROUND YOUR RIDE",
     description:
       "Performance fine-tuning, component upgrades and personalized bicycle setups.",
     link: null, // Deferred for Phase 1 launch (D08)
   },
-  {
-    number: "04",
-    title: "MANUFACTURING",
-    subtitle: "ENGINEERED WITH PRECISION",
-    description:
-      "Bicycle component development, carbon-fibre fabrication and precision manufacturing.",
-    link: null, // Deferred for Phase 1 launch (D08)
-  },
+  // {
+  //   number: "04",
+  //   title: "MANUFACTURING",
+  //   subtitle: "ENGINEERED WITH PRECISION",
+  //   description:
+  //     "Bicycle component development, carbon-fibre fabrication and precision manufacturing.",
+  //   link: null, // Deferred for Phase 1 launch (D08)
+  // },
 ];
 
 function Divisions() {
@@ -67,7 +67,7 @@ function Divisions() {
                 <p>{division.description}</p>
 
                 <span className="division-explore">
-                  {division.link ? "EXPLORE DIVISION ↗" : "COMING SOON"}
+                  {division.link ? "EXPLORE DIVISION ↗" : ""}
                 </span>
               </div>
             </>

@@ -149,21 +149,81 @@ export function formatWhatsAppIstDateTime(dateStr, timeStr) {
 }
 
 /**
- * Builds the privacy-minimal customer-initiated WhatsApp click-to-chat URL (D07 / Launch 06).
- * Omits guest name, mobile, email, address, bicycle model, and issue notes from URLs.
+ * Builds the customer-initiated WhatsApp click-to-chat URL.
+ * - When consentToShareDetails === true: includes full submitted booking details (omitting blank optionals).
+ * - When consentToShareDetails is false/omitted: preserves the privacy-minimal message (omits name, mobile, email, address, bicycle model, and issue notes).
+ * Encodes the message exactly once using encodeURIComponent and validates the https://wa.me/ host.
  * Returns null if VITE_WORKSHOP_WHATSAPP_NUMBER is unset or invalid.
  */
-export function buildWorkshopWhatsAppUrl({ bookingReference, serviceName, preferredDate, preferredTime }) {
+export function buildWorkshopWhatsAppUrl({
+  bookingReference,
+  serviceName,
+  servicePackageCode,
+  preferredDate,
+  preferredTime,
+  bicycleType,
+  consentToShareDetails = false,
+  name,
+  phoneNumber,
+  email,
+  address,
+  bicycleModel,
+  issueNotes,
+}) {
   const digits = getConfiguredWorkshopWhatsAppDigits();
   if (!digits || !bookingReference) return null;
+
   const preferred = formatWhatsAppIstDateTime(preferredDate, preferredTime);
-  const message =
-    `Hi FreeWheel Factory, I submitted a service request through your website. ` +
-    `Reference: ${bookingReference}. ` +
-    `Service: ${serviceName}. ` +
-    `Preferred: ${preferred}. ` +
-    `Please confirm availability.`;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  const [prefDatePart, prefTimePart] = preferred.includes(", ")
+    ? preferred.split(", ")
+    : [String(preferredDate || "").trim(), String(preferredTime || "").trim()];
+
+  let message;
+  if (consentToShareDetails) {
+    const lines = [
+      "Hi FreeWheel Factory,",
+      "",
+      "I have submitted a bicycle service booking through your website.",
+      "",
+      "*BOOKING DETAILS*",
+      "",
+      `Booking Reference: ${bookingReference}`,
+      "",
+      "*CUSTOMER DETAILS*",
+    ];
+    if (name && String(name).trim()) lines.push("", `Name: ${String(name).trim()}`);
+    if (phoneNumber && String(phoneNumber).trim()) lines.push("", `Mobile Number: ${String(phoneNumber).trim()}`);
+    if (email && String(email).trim()) lines.push("", `Email Address: ${String(email).trim()}`);
+    if (address && String(address).trim()) lines.push("", `Address: ${String(address).trim()}`);
+    lines.push("", "*BICYCLE DETAILS*");
+    if (bicycleType && String(bicycleType).trim()) lines.push("", `Bicycle Type: ${String(bicycleType).trim()}`);
+    if (bicycleModel && String(bicycleModel).trim()) lines.push("", `Bicycle Model: ${String(bicycleModel).trim()}`);
+    lines.push("", "*SERVICE DETAILS*");
+    if (serviceName && String(serviceName).trim()) lines.push("", `Required Service: ${String(serviceName).trim()}`);
+    if (servicePackageCode && String(servicePackageCode).trim()) lines.push("", `Service Package Code: ${String(servicePackageCode).trim()}`);
+    if (prefDatePart) lines.push("", `Preferred Date: ${prefDatePart}`);
+    if (prefTimePart) lines.push("", `Preferred Time: ${prefTimePart}`);
+    if (issueNotes && String(issueNotes).trim()) lines.push("", `Additional Issues: ${String(issueNotes).trim()}`);
+    lines.push("", "Please confirm my service appointment availability.", "", "Thank you.");
+    message = lines.join("\n");
+  } else {
+    message =
+      `Hi FreeWheel Factory, I submitted a service request through your website. ` +
+      `Reference: ${bookingReference}. ` +
+      (bicycleType && String(bicycleType).trim() ? `Bicycle Type: ${String(bicycleType).trim()}. ` : "") +
+      `Service: ${serviceName}. ` +
+      `Preferred: ${preferred}. ` +
+      `Please confirm availability.`;
+  }
+
+  const candidate = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== "https:" || parsed.hostname !== "wa.me") return null;
+    return candidate;
+  } catch {
+    return null;
+  }
 }
 
 /**
