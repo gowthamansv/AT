@@ -75,24 +75,24 @@
 
 /* Per-image exposure & colour grading */
 
-.mosaic-img--workshop {
-  object-position: center 55%;
-  filter: brightness(0.76) contrast(1.1) saturate(0.68);
+.mosaic-img--downhill {
+  object-position: 45% 45%;
+  filter: brightness(0.84) contrast(1.08) saturate(0.84);
 }
 
-.mosaic-img--tools {
-  object-position: center 45%;
-  filter: brightness(0.9) contrast(1.06) saturate(0.9);
+.mosaic-img--peloton {
+  object-position: 55% 45%;
+  filter: brightness(0.84) contrast(1.08) saturate(0.82);
 }
 
-.mosaic-img--drivetrain {
-  object-position: center 48%;
-  filter: brightness(0.96) contrast(1.08) saturate(0.92);
+.mosaic-img--trail {
+  object-position: 50% 62%;
+  filter: brightness(0.86) contrast(1.08) saturate(0.78);
 }
 
-.mosaic-img--engineering {
-  object-position: center;
-  filter: brightness(0.84) contrast(1.1) saturate(0.75);
+.mosaic-img--ridge {
+  object-position: 72% 45%;
+  filter: brightness(0.82) contrast(1.08) saturate(0.76);
 }
 
 .mosaic-item:hover .mosaic-img {
@@ -154,7 +154,7 @@
 
   .gallery-mosaic {
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: 280px 180px 220px;
+    grid-template-rows: 260px 210px 210px;
     gap: 8px;
   }
 

@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { customizationServices } from "../../data/customization";
-import blueprint from "../../assets/bike-blueprint.png";
+import blueprint from "../../assets/images/divisions-workshop.webp";
 
 /* Seven customization services, each with photo slot, description and scope */
 function CustomizationServices({ onEnquire }) {

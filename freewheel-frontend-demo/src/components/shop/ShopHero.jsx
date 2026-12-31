@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { formatMoney } from "../../lib/shopify";
-import blueprint from "../../assets/bike-blueprint.png";
+import blueprint from "../../assets/images/divisions-workshop.webp";
 import "./shop-hero.css";
 
 /*

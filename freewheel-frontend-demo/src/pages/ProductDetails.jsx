@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getProductByHandle, formatMoney } from "../lib/shopify";
 import { useCart } from "../context/CartContext";
-import placeholder from "../assets/bike-blueprint.png";
+import placeholder from "../assets/images/divisions-workshop.webp";
 import "../components/shop/shop.css";
 
 function ProductDetails() {

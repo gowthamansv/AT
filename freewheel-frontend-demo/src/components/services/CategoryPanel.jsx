@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { bookingLink } from "../../data/services";
-import blueprint from "../../assets/bike-blueprint.png";
+import fallbackWorkshop from "../../assets/images/divisions-workshop.webp";
 
 /*
   Large full-width category panel:
@@ -14,10 +14,11 @@ function CategoryPanel({ category, total }) {
     <article className="svc-category" id={`category-${number}`} aria-labelledby={`cat-title-${number}`}>
       <div className="svc-category-bg" data-category-bg aria-hidden="true">
         <img
-          src={image || blueprint}
+          src={image || fallbackWorkshop}
           alt=""
           className={image ? "" : "is-placeholder"}
           loading="lazy"
+          decoding="async"
         />
       </div>
       <span className="svc-category-watermark" aria-hidden="true">{number}</span>

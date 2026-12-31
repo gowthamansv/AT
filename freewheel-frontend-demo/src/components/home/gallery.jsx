@@ -1,7 +1,7 @@
-import galleryWorkshop from "../../assets/images/gallery/gallery-workshop.webp";
-import galleryTools from "../../assets/images/gallery/gallery-tools.webp";
-import galleryDrivetrain from "../../assets/images/gallery/gallery-drivetrain.webp";
-import galleryEngineering from "../../assets/images/gallery/gallery-engineering.webp";
+import clientDownhill from "../../assets/images/gallery/client-downhill-berm.webp";
+import clientPeloton from "../../assets/images/gallery/client-road-peloton.webp";
+import clientTrail from "../../assets/images/gallery/client-trail-ride.webp";
+import clientRidge from "../../assets/images/gallery/client-ridge-descent.webp";
 import "./gallery.css";
 
 function Gallery() {
@@ -17,13 +17,13 @@ function Gallery() {
 
         <div className="mosaic-item mosaic-large">
           <img
-            src={galleryWorkshop}
-            alt="Bicycle service workbench with crankset, chain and organized repair tools"
+            src={clientDownhill}
+            alt="Downhill mountain bike racer cornering through a dusty wooded berm"
             width={1200}
-            height={800}
+            height={675}
             loading="lazy"
             decoding="async"
-            className="mosaic-img mosaic-img--workshop"
+            className="mosaic-img mosaic-img--downhill"
           />
           <div className="mosaic-overlay" aria-hidden="true" />
           <span>01</span>
@@ -31,13 +31,13 @@ function Gallery() {
 
         <div className="mosaic-item mosaic-top">
           <img
-            src={galleryTools}
-            alt="Industrial workshop rack of precision pliers and hand tools"
-            width={1200}
-            height={675}
+            src={clientPeloton}
+            alt="Road cyclists riding in peloton formation along an open rural road"
+            width={1024}
+            height={585}
             loading="lazy"
             decoding="async"
-            className="mosaic-img mosaic-img--tools"
+            className="mosaic-img mosaic-img--peloton"
           />
           <div className="mosaic-overlay" aria-hidden="true" />
           <span>02</span>
@@ -45,13 +45,13 @@ function Gallery() {
 
         <div className="mosaic-item mosaic-bottom-one">
           <img
-            src={galleryDrivetrain}
-            alt="Close-up of bicycle rear derailleur, cassette and chain against a dark backdrop"
-            width={800}
-            height={800}
+            src={clientTrail}
+            alt="Mountain biker navigating a wet forest trail through tall evergreens"
+            width={736}
+            height={1104}
             loading="lazy"
             decoding="async"
-            className="mosaic-img mosaic-img--drivetrain"
+            className="mosaic-img mosaic-img--trail"
           />
           <div className="mosaic-overlay" aria-hidden="true" />
           <span>03</span>
@@ -59,13 +59,13 @@ function Gallery() {
 
         <div className="mosaic-item mosaic-bottom-two">
           <img
-            src={galleryEngineering}
-            alt="Precision metallic bicycle chainrings arranged on a dark industrial surface"
-            width={640}
-            height={640}
+            src={clientRidge}
+            alt="Mountain biker descending a rocky mountain ridge under an open sky"
+            width={650}
+            height={350}
             loading="lazy"
             decoding="async"
-            className="mosaic-img mosaic-img--engineering"
+            className="mosaic-img mosaic-img--ridge"
           />
           <div className="mosaic-overlay" aria-hidden="true" />
           <span>04</span>

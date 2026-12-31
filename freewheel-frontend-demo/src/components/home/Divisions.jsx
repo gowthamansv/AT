@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import divisionService from "../../assets/services/hero.webp";
+import divisionCustomization from "../../assets/services/09-upgrades.webp";
 import "./divisions.css";
 
 const divisions = [
@@ -16,6 +18,12 @@ const divisions = [
     subtitle: "PROFESSIONAL BICYCLE CARE",
     description:
       "Professional bicycle inspection, maintenance, repairs and technical servicing.",
+    image: divisionService,
+    imageAlt:
+      "Bicycle mechanic servicing a carbon road bicycle mounted on a workshop repair stand",
+    imageWidth: 1920,
+    imageHeight: 1080,
+    imageClass: "division-image division-image--service",
     link: "/services",
   },
   {
@@ -24,6 +32,12 @@ const divisions = [
     subtitle: "BUILT AROUND YOUR RIDE",
     description:
       "Performance fine-tuning, component upgrades and personalized bicycle setups.",
+    image: divisionCustomization,
+    imageAlt:
+      "Mechanic using a torque wrench to install and tune a custom carbon road bicycle cockpit",
+    imageWidth: 1280,
+    imageHeight: 720,
+    imageClass: "division-image division-image--customization",
     link: null, // Deferred for Phase 1 launch (D08)
   },
   // {
@@ -53,6 +67,17 @@ function Divisions() {
         {divisions.map((division) => {
           const content = (
             <>
+              <img
+                src={division.image}
+                alt={division.imageAlt}
+                width={division.imageWidth}
+                height={division.imageHeight}
+                loading="lazy"
+                decoding="async"
+                className={division.imageClass}
+              />
+              <div className="division-overlay" aria-hidden="true" />
+
               <span className="division-number">
                 {division.number}
               </span>

@@ -15,7 +15,7 @@
    Photos: drop files in src/assets/customization/, import them below and
    set `image` on the service.
 ================================= */
-import blueprint from "../assets/bike-blueprint.png";
+import blueprint from "../assets/images/divisions-workshop.webp";
 
 export const heroMedia = {
   type: null, // "youtube" | "instagram" | "file" | null

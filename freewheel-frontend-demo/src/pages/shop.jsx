@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, formatMoney, isDemoMode } from "../lib/shopify";
-import placeholder from "../assets/bike-blueprint.png";
+import placeholder from "../assets/images/divisions-workshop.webp";
 import ShopHero from "../components/shop/ShopHero";
 import "../components/shop/shop.css";
 

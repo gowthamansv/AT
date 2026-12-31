@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { formatMoney, isDemoMode } from "../../lib/shopify";
-import placeholder from "../../assets/bike-blueprint.png";
+import placeholder from "../../assets/images/divisions-workshop.webp";
 import "./shop.css";
 
 function CartDrawer() {
